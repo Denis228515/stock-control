@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+
+actor "Кладовщик" as K
+actor "Оператор склада" as O
+actor "Менеджер по логистике" as M
+actor "Владелец бизнеса" as V
+
+rectangle "Stock Control" {
+  usecase "Добавить товар" as UC1
+  usecase "Зарегистрировать поступление" as UC2
+  usecase "Зарегистрировать отгрузку" as UC3
+  usecase "Просмотреть остатки" as UC4
+  usecase "Найти товар" as UC5
+  usecase "Сформировать отчёт" as UC6
+  usecase "Получить уведомление о низком остатке" as UC7
+  usecase "Проверить остаток" as UC8
+}
+
+K --> UC1
+K --> UC2
+K --> UC3
+K --> UC5
+
+O --> UC1
+O --> UC2
+O --> UC3
+O --> UC5
+
+M --> UC4
+M --> UC5
+M --> UC6
+
+V --> UC4
+V --> UC6
+V --> UC7
+
+UC2 ..> UC5 : <<include>>
+UC3 ..> UC8 : <<include>>
+UC7 ..> UC4 : <<extend>>
+@enduml
